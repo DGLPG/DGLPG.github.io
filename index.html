@@ -271,6 +271,31 @@
   }
   .tips{margin-top:26px;font-size:12.5px;color:#a8a29a}
 
+  /* ===== 下载 ===== */
+  .dl-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px;margin-top:26px}
+  .dl-card{
+    display:flex;align-items:center;gap:14px;padding:16px 18px;background:var(--card);
+    border:1px solid var(--line);border-radius:16px;
+    transition:transform .18s,box-shadow .18s,border-color .18s;
+  }
+  .dl-card:hover{transform:translateY(-3px);box-shadow:0 18px 34px -26px rgba(22,22,26,.5);border-color:#dbd5c8}
+  .dl-icon{
+    width:42px;height:42px;flex:0 0 auto;border-radius:12px;background:var(--accent-soft);color:var(--accent);
+    display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;
+  }
+  .dl-main{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px}
+  .dl-main b{font-size:14.5px;font-weight:600}
+  .dl-main em{font-style:normal;font-size:12px;color:#a8a29a}
+  .dl-btn{
+    flex:0 0 auto;padding:7px 15px;border-radius:999px;background:var(--ink);color:#fff;
+    font-size:12.5px;transition:background .2s,opacity .2s;
+  }
+  .dl-card:hover .dl-btn{background:var(--accent)}
+  .dl-note{margin-top:16px;font-size:12.5px;color:#a8a29a}
+  @media (max-width:860px){
+    .dl-list{grid-template-columns:1fr}
+  }
+
   /* ===== 动效 ===== */
   .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.22,.8,.3,1)}
   .reveal.in{opacity:1;transform:none}
@@ -298,6 +323,7 @@
       <a href="#about">关于</a>
       <a href="#showcase">展示台</a>
       <a href="#music">音乐</a>
+      <a href="#download">下载</a>
       <a href="#links">导航</a>
       <a href="#contact">联系</a>
     </div>
@@ -411,6 +437,50 @@
 
     <p class="pl-empty" id="plEmpty">还没有曲目 —— 先用上面的按钮选歌，或在代码里加一行固定曲目。</p>
   </div>
+</section>
+
+<!-- ===== 下载 ===== -->
+<section id="download" class="wrap">
+  <div class="reveal">
+    <span class="eyebrow">Downloads</span>
+    <h2>打印机驱动下载</h2>
+    <p class="showcase-sub">理光（Ricoh）复合机驱动安装包，点击即下，无需注册或登录，也不需要网盘。</p>
+  </div>
+
+  <div class="dl-list">
+    <a class="dl-card reveal" href="downloads/Ricoh-MP2852.zip" download>
+      <span class="dl-icon">↓</span>
+      <span class="dl-main"><b>理光 MP 2852 驱动</b><em>Windows 安装包 · zip · 13.2 MB</em></span>
+      <span class="dl-btn">下载</span>
+    </a>
+    <a class="dl-card reveal" href="downloads/Ricoh-MP4002.zip" download>
+      <span class="dl-icon">↓</span>
+      <span class="dl-main"><b>理光 MP 4002 驱动</b><em>Windows 安装包 · zip · 14.6 MB</em></span>
+      <span class="dl-btn">下载</span>
+    </a>
+    <a class="dl-card reveal" href="downloads/Ricoh-MPC2004.zip" download>
+      <span class="dl-icon">↓</span>
+      <span class="dl-main"><b>理光 MP C2004 驱动</b><em>Windows 安装包 · zip · 29.1 MB</em></span>
+      <span class="dl-btn">下载</span>
+    </a>
+    <a class="dl-card reveal" href="downloads/Ricoh-MPC3001.zip" download>
+      <span class="dl-icon">↓</span>
+      <span class="dl-main"><b>理光 MP C3001 驱动</b><em>Windows 安装包 · zip · 10.5 MB</em></span>
+      <span class="dl-btn">下载</span>
+    </a>
+    <a class="dl-card reveal" href="downloads/Ricoh-MPC4502.zip" download>
+      <span class="dl-icon">↓</span>
+      <span class="dl-main"><b>理光 MP C4502 驱动</b><em>Windows 安装包 · zip · 14.6 MB</em></span>
+      <span class="dl-btn">下载</span>
+    </a>
+    <a class="dl-card reveal" href="downloads/Ricoh-MPC5503.zip" download>
+      <span class="dl-icon">↓</span>
+      <span class="dl-main"><b>理光 MP C5503 驱动</b><em>Windows 安装包 · zip · 22.8 MB</em></span>
+      <span class="dl-btn">下载</span>
+    </a>
+  </div>
+
+  <p class="dl-note">解压后运行其中的 setup 程序（RV_SETUP / RP_SETUP64）按提示安装即可。需要其他型号可以联系我补上。</p>
 </section>
 
 <!-- ===== 网址导航 ===== -->
