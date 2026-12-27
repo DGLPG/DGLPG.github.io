@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LPG · 个人主页</title>
+<meta name="description" content="个人主页与作品集">
+<style>
+  :root{
+    --bg:#f6f4ef;
+    --card:#ffffff;
+    --ink:#16161a;
+    --ink-soft:#5c5c66;
+    --line:#e4e0d7;
+    --accent:#e2603b;
+    --accent-soft:#fbe9e2;
+    --radius:18px;
+    --maxw:1080px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    line-height:1.75;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+
+  /* 顶部滚动进度 */
+  .progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:60;transition:width .1s linear}
+
+  /* ===== 导航 ===== */
+  .nav{
+    position:sticky;top:0;z-index:50;
+    backdrop-filter:blur(14px);
+    background:rgba(246,244,239,.82);
+    border-bottom:1px solid transparent;
+    transition:border-color .25s,background .25s;
+  }
+  .nav.scrolled{border-bottom-color:var(--line);background:rgba(246,244,239,.95)}
+  .nav-inner{
+    max-width:var(--maxw);margin:0 auto;padding:16px 24px;
+    display:flex;align-items:center;justify-content:space-between;gap:20px;
+  }
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.02em}
+  .dot{width:10px;height:10px;border-radius:50%;background:var(--accent);flex:0 0 auto}
+  .nav-links{display:flex;gap:28px;font-size:14px;color:var(--ink-soft)}
+  .nav-links a{position:relative;padding:4px 0;transition:color .2s}
+  .nav-links a::after{
+    content:"";position:absolute;left:0;bottom:0;height:1.5px;width:0;
+    background:var(--accent);transition:width .25s;
+  }
+  .nav-links a:hover{color:var(--ink)}
+  .nav-links a:hover::after{width:100%}
+  .nav-cta{
+    padding:9px 18px;border-radius:999px;background:var(--ink);color:#fff;
+    font-size:14px;font-weight:500;transition:transform .2s,opacity .2s;
+  }
+  .nav-cta:hover{transform:translateY(-1px);opacity:.9}
+
+  /* ===== 容器 ===== */
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+  section{padding:96px 0}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:12px;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--accent);font-weight:600;margin-bottom:18px;
+  }
+  .eyebrow::before{content:"";width:22px;height:1px;background:var(--accent)}
+  h2{font-size:clamp(26px,4vw,40px);line-height:1.25;letter-spacing:-.01em;font-weight:700}
+
+  /* ===== Hero ===== */
+  .hero{padding:88px 0 96px;position:relative;overflow:hidden}
+  .hero::before{
+    content:"";position:absolute;top:-180px;right:-140px;width:520px;height:520px;
+    background:radial-gradient(circle at 30% 30%,#ffd9c9,rgba(255,217,201,0) 70%);
+    border-radius:50%;pointer-events:none;
+  }
+  .hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:56px;align-items:start;position:relative}
+  .hero h1{
+    font-size:clamp(36px,6.2vw,68px);line-height:1.1;letter-spacing:-.025em;font-weight:800;
+    margin-bottom:22px;
+  }
+  .hero h1 em{font-style:normal;color:var(--accent)}
+  .hero p.lead{font-size:clamp(15px,1.6vw,18px);color:var(--ink-soft);max-width:520px;margin-bottom:34px}
+  .actions{display:flex;flex-wrap:wrap;gap:14px}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:13px 26px;border-radius:999px;font-size:15px;font-weight:500;
+    transition:transform .2s,box-shadow .2s,background .2s;
+  }
+  .btn-primary{background:var(--accent);color:#fff;box-shadow:0 10px 24px -12px rgba(226,96,59,.9)}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 16px 30px -14px rgba(226,96,59,.95)}
+  .btn-ghost{border:1px solid var(--line);background:#fff;color:var(--ink)}
+  .btn-ghost:hover{transform:translateY(-2px);border-color:#d3cec2}
+
+  .avatar{
+    width:100%;max-width:280px;margin-left:auto;
+    display:flex;align-items:flex-start;justify-content:flex-end;
+    position:relative;align-self:start;margin-top:-52px;
+  }
+  .avatar img{
+    width:100%;height:auto;object-fit:contain;padding:0;border-radius:0;
+    background:transparent;
+    filter:drop-shadow(0 18px 26px rgba(22,22,26,.22));
+  }
+
+  /* ===== 关于 ===== */
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start;margin-top:36px}
+  .about-text p{color:var(--ink-soft);margin-bottom:16px}
+  .about-text p strong{color:var(--ink);font-weight:600}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:8px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px 18px;text-align:center}
+  .stat b{display:block;font-size:30px;line-height:1.2;letter-spacing:-.02em}
+  .stat span{font-size:13px;color:var(--ink-soft)}
+
+  /* ===== 展示台 ===== */
+  .showcase-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:34px}
+  .showcase-sub{margin-top:12px;color:var(--ink-soft);font-size:14px}
+  .filters{display:flex;gap:6px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px}
+  .filters .filter{
+    border:0;background:transparent;font:inherit;font-size:13px;padding:8px 18px;
+    border-radius:999px;cursor:pointer;color:var(--ink-soft);transition:background .2s,color .2s;
+  }
+  .filters .filter:hover{color:var(--ink)}
+  .filters .filter.on{background:var(--ink);color:#fff}
+  .stage{display:grid;grid-template-columns:repeat(auto-fill,minmax(258px,1fr));gap:22px}
+  .work{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    overflow:hidden;transition:transform .3s,box-shadow .3s,border-color .3s;
+  }
+  .work:hover{transform:translateY(-5px);box-shadow:0 24px 44px -30px rgba(22,22,26,.42);border-color:#dbd5c8}
+  .work-media{
+    aspect-ratio:4/3;background:#f1eee7;overflow:hidden;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .work-media img{width:100%;height:100%;object-fit:contain;display:block;padding:6px}
+  .work-media video{width:100%;height:100%;object-fit:contain;display:block;background:#000}
+  .work-media img{cursor:zoom-in;transition:transform .4s}
+  .work:hover .work-media img{transform:scale(1.03)}
+  figcaption{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 18px}
+  .work-title{font-size:14px;color:var(--ink)}
+  .work-tag{font-size:11px;letter-spacing:.06em;padding:3px 10px;border-radius:999px;background:var(--accent-soft);color:#b1442a;flex:0 0 auto}
+  .work.slot{
+    border-style:dashed;background:transparent;min-height:240px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+    color:#b3aca1;font-size:13px;
+  }
+  .work.slot:hover{transform:none;box-shadow:none;border-color:#d3cec2}
+  .slot-plus{font-size:26px;line-height:1}
+  .lightbox{
+    position:fixed;inset:0;z-index:80;display:none;
+    align-items:center;justify-content:center;padding:32px;
+    background:rgba(20,18,16,.86);backdrop-filter:blur(4px);cursor:zoom-out;
+  }
+  .lightbox.on{display:flex}
+  .lightbox img{max-width:min(1100px,100%);max-height:100%;border-radius:12px;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+  body.lb-open{overflow:hidden}
+
+  /* ===== 音乐角 ===== */
+  .player{
+    background:var(--card);border:1px solid var(--line);border-radius:22px;
+    padding:22px;margin-top:36px;box-shadow:0 18px 40px -34px rgba(22,22,26,.55);
+  }
+  .now{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+  .cover{
+    width:62px;height:62px;border-radius:16px;flex:0 0 auto;
+    background:linear-gradient(140deg,#ffd9c9,#e2603b);
+    color:#fff;font-size:26px;display:flex;align-items:center;justify-content:center;
+  }
+  .now-info{display:flex;flex-direction:column;gap:4px;flex:1 1 200px;min-width:0}
+  .now-info b{font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .now-info span{font-size:13px;color:var(--ink-soft)}
+  .pick{
+    display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:999px;
+    background:var(--ink);color:#fff;font-size:14px;cursor:pointer;
+    transition:transform .2s,opacity .2s;flex:0 0 auto;
+  }
+  .pick:hover{transform:translateY(-1px);opacity:.92}
+  #audio{width:100%;margin-top:18px;height:40px}
+  .playlist{list-style:none;margin-top:16px;display:flex;flex-direction:column;gap:4px;max-height:300px;overflow:auto}
+  .playlist button{
+    width:100%;display:flex;align-items:center;gap:12px;
+    padding:11px 14px;border-radius:12px;border:1px solid transparent;
+    background:transparent;font:inherit;font-size:14px;color:var(--ink);
+    cursor:pointer;text-align:left;transition:.15s;
+  }
+  .playlist button:hover{background:#faf8f3;border-color:var(--line)}
+  .playlist button.on{background:var(--accent-soft);border-color:#f3d3c6}
+  .playlist .no{width:26px;flex:0 0 auto;color:#b3aca1;font-size:12px;font-variant-numeric:tabular-nums}
+  .playlist .tt{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .playlist .dd{flex:0 0 auto;font-size:12px;color:var(--ink-soft)}
+  .pl-empty{margin-top:14px;font-size:13px;color:#a8a29a}
+
+  /* ===== 联系 ===== */
+  .contact{
+    margin-top:0;background:var(--ink);color:#fff;border-radius:26px;
+    padding:64px 40px;text-align:center;position:relative;overflow:hidden;
+  }
+  .contact::before{
+    content:"";position:absolute;bottom:-160px;left:50%;transform:translateX(-50%);
+    width:520px;height:320px;background:radial-gradient(circle,rgba(226,96,59,.55),transparent 70%);
+    pointer-events:none;
+  }
+  .contact h2{color:#fff;position:relative}
+  .contact p{color:rgba(255,255,255,.62);margin:16px 0 32px;position:relative}
+  .contact-links{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;position:relative}
+  .chip{
+    display:inline-flex;align-items:center;gap:9px;
+    padding:12px 22px;border-radius:999px;border:1px solid rgba(255,255,255,.18);
+    font-size:14px;color:#fff;transition:background .2s,transform .2s;
+  }
+  .chip:hover{background:rgba(255,255,255,.09);transform:translateY(-2px)}
+
+  footer{
+    padding:36px 0 44px;text-align:center;font-size:13px;color:#8d887e;
+    border-top:1px solid var(--line);margin-top:88px;
+  }
+
+  /* ===== 网址导航 ===== */
+  .clock-line{display:flex;align-items:baseline;gap:10px;margin-top:14px;color:var(--ink-soft);font-size:13px}
+  .clock-line b{font-size:22px;font-weight:600;letter-spacing:.06em;font-variant-numeric:tabular-nums;color:var(--ink)}
+  .searchbar{
+    display:flex;flex-wrap:wrap;gap:10px;align-items:center;
+    background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:10px;margin-top:32px;box-shadow:0 16px 34px -30px rgba(22,22,26,.6);
+  }
+  .engines{display:flex;gap:6px;flex:0 0 auto}
+  .engines button{
+    font:inherit;font-size:13px;padding:8px 14px;border-radius:10px;cursor:pointer;
+    border:1px solid var(--line);background:transparent;color:var(--ink-soft);transition:.2s;
+  }
+  .engines button:hover{color:var(--ink);border-color:#d3cec2}
+  .engines button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+  #searchForm{flex:1 1 320px;display:flex;gap:10px;min-width:230px}
+  #searchForm input{
+    flex:1;height:42px;border-radius:11px;border:1px solid var(--line);background:transparent;
+    padding:0 14px;font:inherit;font-size:15px;color:var(--ink);outline:none;transition:.2s;
+  }
+  #searchForm input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(226,96,59,.13)}
+  #searchForm button{
+    height:42px;padding:0 24px;border:0;border-radius:11px;cursor:pointer;
+    background:var(--accent);color:#fff;font:inherit;font-size:14px;white-space:nowrap;
+  }
+  #searchForm button:hover{filter:brightness(1.05)}
+  .grp{margin-top:34px}
+  .grp h3{
+    display:flex;align-items:center;gap:9px;
+    font-size:13px;font-weight:600;letter-spacing:.08em;color:var(--ink-soft);
+    margin-bottom:12px;text-transform:uppercase;
+  }
+  .grp h3::before{content:"";width:3px;height:13px;border-radius:2px;background:var(--accent)}
+  .grp h3 em{font-style:normal;font-weight:400;font-size:11px;color:#a8a29a;letter-spacing:.04em}
+  .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(108px,1fr));gap:10px}
+  .tile{
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+    height:88px;padding:8px;background:var(--card);border:1px solid var(--line);
+    border-radius:14px;color:var(--ink);
+    transition:transform .18s,box-shadow .18s,border-color .18s;
+  }
+  .tile:hover{transform:translateY(-3px);box-shadow:0 16px 30px -24px rgba(22,22,26,.55);border-color:#dbd5c8}
+  .tile img{height:30px;width:auto;max-width:100%;object-fit:contain}
+  .tile .name{font-size:12.5px;color:var(--ink-soft);max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .tile:hover .name{color:var(--ink)}
+  .badge{
+    width:30px;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center;
+    font-size:13px;font-weight:600;color:#fff;background:var(--b,#94a3b8);flex:0 0 auto;
+  }
+  .tips{margin-top:26px;font-size:12.5px;color:#a8a29a}
+
+  /* ===== 动效 ===== */
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.22,.8,.3,1)}
+  .reveal.in{opacity:1;transform:none}
+
+  /* ===== 响应式 ===== */
+  @media (max-width:860px){
+    .hero-grid{grid-template-columns:1fr;gap:40px}
+    .avatar{margin:0;max-width:200px;order:-1;justify-content:flex-start}
+    .about-grid{grid-template-columns:1fr;gap:32px}
+    .nav-links{display:none}
+    section{padding:72px 0}
+    .contact{padding:48px 22px}
+  }
+</style>
+</head>
+<body>
+
+<div class="progress" id="progress"></div>
+
+<!-- ===== 导航 ===== -->
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="#top" class="brand"><span class="dot"></span><span>LPG的个人网页</span></a>
+    <div class="nav-links">
+      <a href="#about">关于</a>
+      <a href="#showcase">展示台</a>
+      <a href="#music">音乐</a>
+      <a href="#links">导航</a>
+      <a href="#contact">联系</a>
+    </div>
+    <a href="#contact" class="nav-cta">聊一聊</a>
+  </div>
+</nav>
+
+<!-- ===== 首屏 ===== -->
+<header class="hero wrap" id="top">
+  <div class="hero-grid">
+    <div class="reveal">
+      <h2>你好，我是     <em>LPG</em></h2>
+      <p class="lead">网络工程师 / 办公室设备维修师。专注于企业网络架构，电话通信，打印复印服务。</p>
+      <div class="actions">
+        <a href="#showcase" class="btn btn-primary"><span>看看展示台 →</span></a>
+        <a href="#contact" class="btn btn-ghost"><span>联系方式</span></a>
+      </div>
+    </div>
+    <div class="avatar reveal"><img src="img/dog-cut.png" alt="头像"></div>
+  </div>
+</header>
+
+<!-- ===== 关于 ===== -->
+<section id="about" class="wrap">
+  <div class="reveal">
+    <span class="eyebrow">About</span>
+    <h3>把复杂的事情  做得简单一点</h3>
+  </div>
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <p>我是 <strong>群茂办公用品</strong> 小店主，主要方向是 <strong>企业局域网构建，安防监控安装维护，影印机出租维修</strong>。喜欢真实 简单 高效的工作。</p>
+      <p>工作之外喜欢跑步,骑行,登山。如果是同频之人，欢迎聊聊。</p>
+    </div>
+    <div class="stats reveal">
+      <div class="stat"><b>5+</b><span>年经验</span></div>
+      <div class="stat"><b>30+</b><span>完成项目</span></div>
+      <div class="stat"><b>12</b><span>长期合作</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 展示台 ===== -->
+<section id="showcase" class="wrap">
+  <div class="showcase-head reveal">
+    <div>
+      <span class="eyebrow">Gallery</span>
+      <h3>展示台</h3>
+    </div>
+    <div class="filters">
+      <button type="button" class="filter on" data-filter="all"><span>全部</span></button>
+      <button type="button" class="filter" data-filter="image"><span>图片</span></button>
+      <button type="button" class="filter" data-filter="video"><span>视频</span></button>
+    </div>
+  </div>
+
+  <div class="stage" id="stage">
+
+    <!-- ① 图片：文件放在 img 文件夹，src 写 img/文件名 -->
+    <figure class="work reveal" data-type="image">
+      <div class="work-media"><img src="img/SS27.JPG" alt="SS27 "></div>
+      <figcaption><span class="work-title">SS27 </span><span class="work-tag">图片</span></figcaption>
+    </figure>
+
+    <!-- ② 视频：mp4 放在 img 文件夹，src 写 img/文件名，poster 可选（封面图）
+         说明：101.mp4 体积过大（529MB，超过 GitHub 单文件 100MB 限制），发布版暂未包含；
+         需要时把视频压到 100MB 以内放进 img 文件夹，再按下面格式加回来。
+    <figure class="work reveal" data-type="video">
+      <div class="work-media">
+        <video src="img/101.mp4" controls preload="metadata" playsinline></video>
+      </div>
+      <figcaption><span class="work-title">101</span><span class="work-tag">视频</span></figcaption>
+    </figure>
+    -->
+
+    <!-- ③ 备用位：有素材了就按上面的格式替换掉，不需要可以整块删掉 -->
+    <div class="work slot reveal" data-type="slot"><span class="slot-plus">＋</span><span class="slot-text">备用展示位</span></div>
+    <div class="work slot reveal" data-type="slot"><span class="slot-plus">＋</span><span class="slot-text">备用展示位</span></div>
+    <div class="work slot reveal" data-type="slot"><span class="slot-plus">＋</span><span class="slot-text">备用展示位</span></div>
+
+  </div>
+</section>
+
+<!-- ===== 音乐角 ===== -->
+<section id="music" class="wrap">
+  <div class="reveal">
+    <span class="eyebrow">Music</span>
+    <h2>音乐角</h2>
+    <p class="showcase-sub">点「选择本地音乐」挑几首就能播；也可以把 mp3 放进 img 文件夹，照注释加一行固定曲目。</p>
+  </div>
+
+  <div class="player reveal">
+    <div class="now">
+      <div class="cover">♪</div>
+      <div class="now-info">
+        <b id="songTitle">还没有歌曲</b>
+        <span id="songSub">从本地选一首开始</span>
+      </div>
+      <label class="pick">
+        <input type="file" id="filePick" accept="audio/*" multiple hidden>
+        <span>选择本地音乐</span>
+      </label>
+    </div>
+
+    <audio id="audio" controls preload="none"></audio>
+
+    <ul class="playlist" id="playlist">
+      <!-- 固定曲目：把 mp3 放进 img 文件夹，复制下面这行改歌名即可
+      <li><button type="button" data-src="img/歌名.mp3" data-title="歌名"><span class="no">01</span><span class="tt">歌名</span><span class="dd">MP3</span></button></li>
+      -->
+    </ul>
+
+    <p class="pl-empty" id="plEmpty">还没有曲目 —— 先用上面的按钮选歌，或在代码里加一行固定曲目。</p>
+  </div>
+</section>
+
+<!-- ===== 网址导航 ===== -->
+<section id="links" class="wrap">
+  <div class="reveal">
+    <span class="eyebrow">Links</span>
+    <h2>常用网址入口</h2>
+    <div class="clock-line"><b id="time">--:--:--</b><span id="date">加载中…</span></div>
+  </div>
+
+  <div class="searchbar reveal">
+    <div class="engines">
+      <button type="button" class="on" data-name="wd" data-action="https://www.baidu.com/s">百度</button>
+      <button type="button" data-name="q" data-action="https://cn.bing.com/search">必应</button>
+      <button type="button" data-name="query" data-action="https://www.sogou.com/web">搜狗</button>
+      <button type="button" data-name="q" data-action="https://www.google.com/search">谷歌</button>
+    </div>
+    <form id="searchForm" action="https://www.baidu.com/s" method="get" target="_blank">
+      <input type="text" name="wd" id="kw" placeholder="输入关键词，回车搜索（按 / 快速聚焦）" autocomplete="off">
+      <button type="submit">搜索</button>
+    </form>
+  </div>
+
+  <div class="grp reveal">
+    <h3>AI 助手 <em>对话 / 生图</em></h3>
+    <div class="tiles">
+      <a class="tile" href="https://www.doubao.com/chat/" target="_blank" rel="noopener"><img src="img/doubao.jpeg" alt="豆包"><span class="name">豆包</span></a>
+      <a class="tile" href="https://chat.deepseek.com" target="_blank" rel="noopener"><img src="img/deepseek.jpg" alt="DeepSeek"><span class="name">DeepSeek</span></a>
+      <a class="tile" href="https://kimi.moonshot.cn/" target="_blank" rel="noopener"><img src="img/kimi.jpg" alt="Kimi"><span class="name">Kimi</span></a>
+      <a class="tile" href="https://jimeng.jianying.com/ai-tool/home" target="_blank" rel="noopener"><img src="img/jimeng.JPG" alt="即梦"><span class="name">即梦</span></a>
+      <a class="tile" href="https://yiyan.baidu.com/" target="_blank" rel="noopener"><span class="badge" style="--b:#3f6df5">文</span><span class="name">文心一言</span></a>
+    </div>
+  </div>
+
+  <div class="grp reveal">
+    <h3>资讯与视频</h3>
+    <div class="tiles">
+      <a class="tile" href="https://www.qq.com" target="_blank" rel="noopener"><img src="img/tengxun.png" alt="腾讯网"><span class="name">腾讯网</span></a>
+      <a class="tile" href="https://www.ifeng.com" target="_blank" rel="noopener"><img src="img/fenghuang.jpeg" alt="凤凰网"><span class="name">凤凰网</span></a>
+      <a class="tile" href="https://www.163.com" target="_blank" rel="noopener"><img src="img/wangyi.png" alt="网易"><span class="name">网易</span></a>
+      <a class="tile" href="https://www.sun0769.com" target="_blank" rel="noopener"><img src="img/dongguan.jpeg" alt="东莞阳光网"><span class="name">东莞阳光网</span></a>
+      <a class="tile" href="https://dg.bendibao.com/" target="_blank" rel="noopener"><img src="img/bendibao.jpg" alt="东莞本地宝"><span class="name">东莞本地宝</span></a>
+      <a class="tile" href="https://www.bilibili.com" target="_blank" rel="noopener"><img src="img/bilibili.jpeg" alt="哔哩哔哩"><span class="name">哔哩哔哩</span></a>
+      <a class="tile" href="https://www.douyin.com/" target="_blank" rel="noopener"><img src="img/抖音.png" alt="抖音"><span class="name">抖音</span></a>
+      <a class="tile" href="https://www.hao123.com" target="_blank" rel="noopener"><img src="img/hao123.gif" alt="hao123"><span class="name">hao123</span></a>
+    </div>
+  </div>
+
+  <div class="grp reveal">
+    <h3>购物 · 政务 <em>含银行、社保、税务</em></h3>
+    <div class="tiles">
+      <a class="tile" href="https://www.taobao.com" target="_blank" rel="noopener"><img src="img/taobao.png" alt="淘宝"><span class="name">淘宝</span></a>
+      <a class="tile" href="https://www.jd.com" target="_blank" rel="noopener"><img src="img/jingdong.png" alt="京东"><span class="name">京东</span></a>
+      <a class="tile" href="https://www.goofish.com/" target="_blank" rel="noopener"><img src="img/XianYu.jpg" alt="闲鱼"><span class="name">闲鱼</span></a>
+      <a class="tile" href="https://www.ccb.com/cn/home/indexv3.html" target="_blank" rel="noopener"><span class="badge" style="--b:#0057a8">建</span><span class="name">建设银行</span></a>
+      <a class="tile" href="https://sbwb.guangdong.chinatax.gov.cn/sbf/index/mainPage" target="_blank" rel="noopener"><span class="badge" style="--b:#c0392b">保</span><span class="name">社保管理</span></a>
+      <a class="tile" href="https://etax.guangdong.chinatax.gov.cn:8443/" target="_blank" rel="noopener"><span class="badge" style="--b:#c0392b">税</span><span class="name">电子国税</span></a>
+    </div>
+  </div>
+
+  <div class="grp reveal">
+    <h3>常用工具</h3>
+    <div class="tiles">
+      <a class="tile" href="https://map.baidu.com" target="_blank" rel="noopener"><img src="img/baiduditu.jpg" alt="百度地图"><span class="name">百度地图</span></a>
+      <a class="tile" href="https://map.tianditu.gov.cn/" target="_blank" rel="noopener"><span class="badge" style="--b:#e08b2f">图</span><span class="name">天地图</span></a>
+      <a class="tile" href="https://fanyi.youdao.com/" target="_blank" rel="noopener"><span class="badge" style="--b:#d14343">译</span><span class="name">有道翻译</span></a>
+      <a class="tile" href="https://www.zaixianjisuan.com/" target="_blank" rel="noopener"><span class="badge" style="--b:#2f9e6e">算</span><span class="name">在线计算</span></a>
+      <a class="tile" href="https://www.text-to-speech.cn/" target="_blank" rel="noopener"><span class="badge" style="--b:#8b5cf6">语</span><span class="name">文字转语音</span></a>
+      <a class="tile" href="https://www.kugou.com/" target="_blank" rel="noopener"><img src="img/KUGO.png" alt="酷狗音乐"><span class="name">酷狗音乐</span></a>
+      <a class="tile" href="https://www.yuque.com/dashboard" target="_blank" rel="noopener"><span class="badge" style="--b:#00a884">语</span><span class="name">语雀</span></a>
+      <a class="tile" href="https://pan.baidu.com/disk/main" target="_blank" rel="noopener"><span class="badge" style="--b:#2a6ee8">盘</span><span class="name">百度网盘</span></a>
+      <a class="tile" href="https://www.weiyun.com/disk" target="_blank" rel="noopener"><span class="badge" style="--b:#3aa3f0">云</span><span class="name">腾讯微云</span></a>
+      <a class="tile" href="https://mail.qq.com/" target="_blank" rel="noopener"><span class="badge" style="--b:#f0a020">邮</span><span class="name">QQ邮箱</span></a>
+    </div>
+  </div>
+
+  
+</section>
+
+<!-- ===== 联系 ===== -->
+<section id="contact" class="wrap">
+  <div class="contact reveal">
+    <h2>有想法？一起做点东西</h2>
+    <p>通常 24 小时内回复，欢迎邮件或微信。</p>
+    <div class="contact-links">
+      <a href="mailto:hello@example.com" class="chip"><span>✉ 1197996799@qq.com</span></a>
+      <a href="#" class="chip" id="copyWechat"><span>💬 微信：1377153666</span></a>
+      <a href="#" class="chip"><span>↗ GitHub</span></a>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 LPG · 由 Cloudflare Pages 托管</footer>
+
+<div class="lightbox" id="lightbox"><img alt="预览"></div>
+
+<script>
+  // 顶部进度条 + 导航描边
+  const nav = document.getElementById('nav');
+  const progress = document.getElementById('progress');
+  function onScroll(){
+    const h = document.documentElement;
+    const max = h.scrollHeight - h.clientHeight;
+    progress.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + '%';
+    nav.classList.toggle('scrolled', h.scrollTop > 10);
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  // 滚动淡入
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (e.isIntersecting){
+        e.target.classList.add('in');
+        e.target.querySelectorAll('.bar i').forEach((bar) => { bar.style.width = bar.dataset.w; });
+        io.unobserve(e.target);
+      }
+    });
+  }, {threshold:0.15, rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.reveal').forEach((el, i) => {
+    el.style.transitionDelay = Math.min(i * 60, 240) + 'ms';
+    io.observe(el);
+  });
+
+  // 复制微信号
+  document.getElementById('copyWechat').addEventListener('click', (e) => {
+    e.preventDefault();
+    const text = '1377153666';
+    navigator.clipboard?.writeText(text).then(() => {
+      const el = e.currentTarget;
+      const old = el.textContent;
+      el.textContent = '✓ 已复制微信号';
+      setTimeout(() => { el.textContent = old; }, 1600);
+    }).catch(() => {});
+  });
+
+  // ===== 网址导航：时钟 =====
+  (function () {
+    const week = ['日','一','二','三','四','五','六'];
+    const tEl = document.getElementById('time');
+    const dEl = document.getElementById('date');
+    const pad = (n) => (n < 10 ? '0' + n : '' + n);
+    function tick(){
+      const d = new Date();
+      tEl.textContent = pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds());
+      dEl.textContent = d.getFullYear() + '年' + (d.getMonth() + 1) + '月' + d.getDate() + '日 星期' + week[d.getDay()];
+    }
+    tick();
+    setInterval(tick, 1000);
+  })();
+
+  // ===== 网址导航：搜索引擎切换 =====
+  (function () {
+    const form = document.getElementById('searchForm');
+    const kw = document.getElementById('kw');
+    const btns = document.querySelectorAll('.engines button');
+    if (!form || !kw || !btns.length) return;
+    let current = btns[0];
+    btns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        current.classList.remove('on');
+        btn.classList.add('on');
+        current = btn;
+        form.action = btn.dataset.action;
+        kw.name = btn.dataset.name;
+        kw.placeholder = '输入关键词，用' + btn.textContent + '搜索（回车）';
+        kw.focus();
+      });
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === '/' && document.activeElement !== kw) {
+        e.preventDefault();
+        kw.focus();
+      }
+    });
+  })();
+
+  // ===== 网址导航：站点计数 =====
+  (function () {
+    const el = document.getElementById('siteCount');
+    if (el) el.textContent = document.querySelectorAll('.tile').length;
+  })();
+
+  // ===== 展示台：筛选 + 大图 =====
+  (function () {
+    const stage = document.getElementById('stage');
+    if (!stage) return;
+    const filters = document.querySelectorAll('.filters .filter');
+
+    filters.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        filters.forEach((b) => b.classList.toggle('on', b === btn));
+        const f = btn.dataset.filter;
+        stage.querySelectorAll('.work').forEach((w) => {
+          const t = w.dataset.type || 'slot';
+          w.style.display = (f === 'all' || t === f) ? '' : 'none';
+        });
+      });
+    });
+
+    const lb = document.getElementById('lightbox');
+    const lbImg = lb.querySelector('img');
+    const close = () => { lb.classList.remove('on'); document.body.classList.remove('lb-open'); lbImg.removeAttribute('src'); };
+
+    stage.addEventListener('click', (e) => {
+      const img = e.target.closest('.work-media img');
+      if (!img) return;
+      lbImg.src = img.currentSrc || img.src;
+      lb.classList.add('on');
+      document.body.classList.add('lb-open');
+    });
+    lb.addEventListener('click', close);
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+  })();
+
+  // ===== 音乐角：本地选歌 + 播放列表 =====
+  (function () {
+    const audio = document.getElementById('audio');
+    if (!audio) return;
+    const list = document.getElementById('playlist');
+    const empty = document.getElementById('plEmpty');
+    const titleEl = document.getElementById('songTitle');
+    const subEl = document.getElementById('songSub');
+    const pick = document.getElementById('filePick');
+    let seq = list.querySelectorAll('button').length;
+
+    const refreshEmpty = () => {
+      empty.style.display = list.querySelectorAll('button').length ? 'none' : 'block';
+    };
+    refreshEmpty();
+
+    function play(item) {
+      list.querySelectorAll('button').forEach((b) => b.classList.toggle('on', b === item));
+      audio.src = item.dataset.src;
+      titleEl.textContent = item.dataset.title || '未命名';
+      subEl.textContent = item.dataset.file ? '本地文件' : (item.dataset.note || '曲目');
+      audio.play().catch(() => {});
+    }
+
+    list.addEventListener('click', (e) => {
+      const b = e.target.closest('button[data-src]');
+      if (b) play(b);
+    });
+
+    pick.addEventListener('change', () => {
+      const files = [...pick.files];
+      files.forEach((f) => {
+        seq += 1;
+        const li = document.createElement('li');
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.dataset.src = URL.createObjectURL(f);
+        b.dataset.title = f.name.replace(/\.[^.]+$/, '');
+        b.dataset.file = '1';
+        b.innerHTML = '<span class="no"></span><span class="tt"></span><span class="dd">本地</span>';
+        b.querySelector('.no').textContent = String(seq).padStart(2, '0');
+        b.querySelector('.tt').textContent = b.dataset.title;
+        li.appendChild(b);
+        list.appendChild(li);
+      });
+      refreshEmpty();
+      if (files.length) play(list.querySelector('button:last-child'));
+      pick.value = '';
+    });
+
+    audio.addEventListener('ended', () => {
+      const items = [...list.querySelectorAll('button')];
+      const i = items.findIndex((b) => b.classList.contains('on'));
+      if (i > -1 && items[i + 1]) play(items[i + 1]);
+    });
+
+    audio.addEventListener('loadedmetadata', () => {
+      const cur = list.querySelector('button.on');
+      if (!cur || !isFinite(audio.duration)) return;
+      const d = Math.round(audio.duration);
+      const dd = cur.querySelector('.dd');
+      if (dd && dd.textContent === '本地') {
+        dd.textContent = Math.floor(d / 60) + ':' + String(d % 60).padStart(2, '0');
+      }
+    });
+  })();
+</script>
+</body>
+</html>
