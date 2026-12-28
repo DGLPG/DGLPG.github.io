@@ -166,41 +166,7 @@
   .lightbox img{max-width:min(1100px,100%);max-height:100%;border-radius:12px;box-shadow:0 30px 80px rgba(0,0,0,.5)}
   body.lb-open{overflow:hidden}
 
-  /* ===== 音乐角 ===== */
-  .player{
-    background:var(--card);border:1px solid var(--line);border-radius:22px;
-    padding:22px;margin-top:36px;box-shadow:0 18px 40px -34px rgba(22,22,26,.55);
-  }
-  .now{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
-  .cover{
-    width:62px;height:62px;border-radius:16px;flex:0 0 auto;
-    background:linear-gradient(140deg,#ffd9c9,#e2603b);
-    color:#fff;font-size:26px;display:flex;align-items:center;justify-content:center;
-  }
-  .now-info{display:flex;flex-direction:column;gap:4px;flex:1 1 200px;min-width:0}
-  .now-info b{font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .now-info span{font-size:13px;color:var(--ink-soft)}
-  .pick{
-    display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:999px;
-    background:var(--ink);color:#fff;font-size:14px;cursor:pointer;
-    transition:transform .2s,opacity .2s;flex:0 0 auto;
-  }
-  .pick:hover{transform:translateY(-1px);opacity:.92}
-  #audio{width:100%;margin-top:18px;height:40px}
-  .playlist{list-style:none;margin-top:16px;display:flex;flex-direction:column;gap:4px;max-height:300px;overflow:auto}
-  .playlist button{
-    width:100%;display:flex;align-items:center;gap:12px;
-    padding:11px 14px;border-radius:12px;border:1px solid transparent;
-    background:transparent;font:inherit;font-size:14px;color:var(--ink);
-    cursor:pointer;text-align:left;transition:.15s;
-  }
-  .playlist button:hover{background:#faf8f3;border-color:var(--line)}
-  .playlist button.on{background:var(--accent-soft);border-color:#f3d3c6}
-  .playlist .no{width:26px;flex:0 0 auto;color:#b3aca1;font-size:12px;font-variant-numeric:tabular-nums}
-  .playlist .tt{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .playlist .dd{flex:0 0 auto;font-size:12px;color:var(--ink-soft)}
-  .pl-empty{margin-top:14px;font-size:13px;color:#a8a29a}
-
+  /* ===== 音乐角：已移除（改为技术支持板块） ===== */
   /* ===== 联系 ===== */
   .contact{
     margin-top:0;background:var(--ink);color:#fff;border-radius:26px;
@@ -298,6 +264,11 @@
   }
   .dl-card:hover .dl-btn{background:var(--accent)}
   .dl-note{margin-top:16px;font-size:12.5px;color:#a8a29a}
+  .dl-card.slot{border-style:dashed;background:transparent;cursor:default}
+  .dl-card.slot:hover{transform:none;box-shadow:none;border-color:#d3cec2}
+  .dl-card.slot .dl-main b,.dl-card.slot .dl-main em{color:#a8a29a}
+  .dl-card.slot .dl-icon{background:#f1eee7;color:#b3aca1}
+  .dl-card.slot .dl-btn{background:#efeae1;color:#a8a29a}
   .dl-sub{margin:32px 0 12px;display:flex;align-items:center;gap:9px;font-size:15px;font-weight:600}
   .dl-sub::before{content:"";width:3px;height:13px;border-radius:2px;background:var(--accent);flex:0 0 auto}
   .dl-sub em{font-style:normal;font-weight:400;font-size:11.5px;color:#a8a29a;letter-spacing:.04em}
@@ -332,7 +303,7 @@
     <div class="nav-links">
       <a href="#about">关于</a>
       <a href="#showcase">展示台</a>
-      <a href="#music">音乐</a>
+      <a href="#support">技术支持</a>
       <a href="#download">下载</a>
       <a href="#links">导航</a>
       <a href="#contact">联系</a>
@@ -402,37 +373,22 @@
   </div>
 </section>
 
-<!-- ===== 音乐角 ===== -->
-<section id="music" class="wrap">
+<!-- ===== 技术支持（外部视频链接） ===== -->
+<section id="support" class="wrap">
   <div class="reveal">
-    <span class="eyebrow">Music</span>
-    <h2>音乐角</h2>
-    <p class="showcase-sub">点「选择本地音乐」挑几首就能播；也可以把 mp3 放进 img 文件夹，照注释加一行固定曲目。</p>
+    <span class="eyebrow">Support</span>
+    <h2>技术支持</h2>
+    <p class="showcase-sub">整理了一些实用的技术教学视频，点击直接跳转到原站观看。位置已留好，链接陆续补充。</p>
   </div>
 
-  <div class="player reveal">
-    <div class="now">
-      <div class="cover">♪</div>
-      <div class="now-info">
-        <b id="songTitle">还没有歌曲</b>
-        <span id="songSub">从本地选一首开始</span>
-      </div>
-      <label class="pick">
-        <input type="file" id="filePick" accept="audio/*" multiple hidden>
-        <span>选择本地音乐</span>
-      </label>
-    </div>
-
-    <audio id="audio" controls preload="none"></audio>
-
-    <ul class="playlist" id="playlist">
-      <!-- 固定曲目：把 mp3 放进 img 文件夹，复制下面这行改歌名即可
-      <li><button type="button" data-src="img/歌名.mp3" data-title="歌名"><span class="no">01</span><span class="tt">歌名</span><span class="dd">MP3</span></button></li>
-      -->
-    </ul>
-
-    <p class="pl-empty" id="plEmpty">还没有曲目 —— 先用上面的按钮选歌，或在代码里加一行固定曲目。</p>
+  <div class="dl-list">
+    <div class="dl-card slot reveal"><span class="dl-icon">▶</span><span class="dl-main"><b>视频位 01 · 待添加</b><em>技术教学视频 · 链接待填</em></span><span class="dl-btn">待添加</span></div>
+    <div class="dl-card slot reveal"><span class="dl-icon">▶</span><span class="dl-main"><b>视频位 02 · 待添加</b><em>技术教学视频 · 链接待填</em></span><span class="dl-btn">待添加</span></div>
+    <div class="dl-card slot reveal"><span class="dl-icon">▶</span><span class="dl-main"><b>视频位 03 · 待添加</b><em>技术教学视频 · 链接待填</em></span><span class="dl-btn">待添加</span></div>
+    <div class="dl-card slot reveal"><span class="dl-icon">▶</span><span class="dl-main"><b>视频位 04 · 待添加</b><em>技术教学视频 · 链接待填</em></span><span class="dl-btn">待添加</span></div>
   </div>
+
+  <p class="dl-note">把想放的视频网址发给我，我按顺序填进上面这几个位置，需要更多位置也可以继续加。</p>
 </section>
 
 <!-- ===== 下载 ===== -->
@@ -688,72 +644,6 @@
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
   })();
 
-  // ===== 音乐角：本地选歌 + 播放列表 =====
-  (function () {
-    const audio = document.getElementById('audio');
-    if (!audio) return;
-    const list = document.getElementById('playlist');
-    const empty = document.getElementById('plEmpty');
-    const titleEl = document.getElementById('songTitle');
-    const subEl = document.getElementById('songSub');
-    const pick = document.getElementById('filePick');
-    let seq = list.querySelectorAll('button').length;
-
-    const refreshEmpty = () => {
-      empty.style.display = list.querySelectorAll('button').length ? 'none' : 'block';
-    };
-    refreshEmpty();
-
-    function play(item) {
-      list.querySelectorAll('button').forEach((b) => b.classList.toggle('on', b === item));
-      audio.src = item.dataset.src;
-      titleEl.textContent = item.dataset.title || '未命名';
-      subEl.textContent = item.dataset.file ? '本地文件' : (item.dataset.note || '曲目');
-      audio.play().catch(() => {});
-    }
-
-    list.addEventListener('click', (e) => {
-      const b = e.target.closest('button[data-src]');
-      if (b) play(b);
-    });
-
-    pick.addEventListener('change', () => {
-      const files = [...pick.files];
-      files.forEach((f) => {
-        seq += 1;
-        const li = document.createElement('li');
-        const b = document.createElement('button');
-        b.type = 'button';
-        b.dataset.src = URL.createObjectURL(f);
-        b.dataset.title = f.name.replace(/\.[^.]+$/, '');
-        b.dataset.file = '1';
-        b.innerHTML = '<span class="no"></span><span class="tt"></span><span class="dd">本地</span>';
-        b.querySelector('.no').textContent = String(seq).padStart(2, '0');
-        b.querySelector('.tt').textContent = b.dataset.title;
-        li.appendChild(b);
-        list.appendChild(li);
-      });
-      refreshEmpty();
-      if (files.length) play(list.querySelector('button:last-child'));
-      pick.value = '';
-    });
-
-    audio.addEventListener('ended', () => {
-      const items = [...list.querySelectorAll('button')];
-      const i = items.findIndex((b) => b.classList.contains('on'));
-      if (i > -1 && items[i + 1]) play(items[i + 1]);
-    });
-
-    audio.addEventListener('loadedmetadata', () => {
-      const cur = list.querySelector('button.on');
-      if (!cur || !isFinite(audio.duration)) return;
-      const d = Math.round(audio.duration);
-      const dd = cur.querySelector('.dd');
-      if (dd && dd.textContent === '本地') {
-        dd.textContent = Math.floor(d / 60) + ':' + String(d % 60).padStart(2, '0');
-      }
-    });
-  })();
 </script>
 </body>
 </html>
