@@ -120,14 +120,13 @@
   /* ===== 展示台 ===== */
   .showcase-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:34px}
   .showcase-sub{margin-top:12px;color:var(--ink-soft);font-size:14px}
-  .filters{display:flex;gap:6px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px}
-  .filters .filter{
-    border:0;background:transparent;font:inherit;font-size:13px;padding:8px 18px;
-    border-radius:999px;cursor:pointer;color:var(--ink-soft);transition:background .2s,color .2s;
+  .stage{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  @media (max-width:860px){
+    .stage{grid-template-columns:repeat(2,1fr);gap:16px}
   }
-  .filters .filter:hover{color:var(--ink)}
-  .filters .filter.on{background:var(--ink);color:#fff}
-  .stage{display:grid;grid-template-columns:repeat(auto-fill,minmax(258px,1fr));gap:22px}
+  @media (max-width:560px){
+    .stage{grid-template-columns:1fr}
+  }
   .work{
     background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
     overflow:hidden;transition:transform .3s,box-shadow .3s,border-color .3s;
@@ -376,36 +375,18 @@
       <span class="eyebrow">Gallery</span>
       <h3>展示台</h3>
     </div>
-    <div class="filters">
-      <button type="button" class="filter on" data-filter="all"><span>全部</span></button>
-      <button type="button" class="filter" data-filter="image"><span>图片</span></button>
-      <button type="button" class="filter" data-filter="video"><span>视频</span></button>
-    </div>
   </div>
 
   <div class="stage" id="stage">
 
-    <!-- ① 图片：文件放在 img 文件夹，src 写 img/文件名 -->
-    <figure class="work reveal" data-type="image">
-      <div class="work-media"><img src="img/SS27.JPG" alt="SS27 "></div>
-      <figcaption><span class="work-title">SS27 </span><span class="work-tag">图片</span></figcaption>
+    <!-- 图片：文件放在 img 文件夹，src 写 img/文件名。共 3 格，换图或补图按下面格式写 -->
+    <figure class="work reveal">
+      <div class="work-media"><img src="img/SS27.JPG" alt="SS27"></div>
+      <figcaption><span class="work-title">SS27</span><span class="work-tag">图片</span></figcaption>
     </figure>
 
-    <!-- ② 视频：mp4 放在 img 文件夹，src 写 img/文件名，poster 可选（封面图）
-         说明：101.mp4 体积过大（529MB，超过 GitHub 单文件 100MB 限制），发布版暂未包含；
-         需要时把视频压到 100MB 以内放进 img 文件夹，再按下面格式加回来。
-    <figure class="work reveal" data-type="video">
-      <div class="work-media">
-        <video src="img/101.mp4" controls preload="metadata" playsinline></video>
-      </div>
-      <figcaption><span class="work-title">101</span><span class="work-tag">视频</span></figcaption>
-    </figure>
-    -->
-
-    <!-- ③ 备用位：有素材了就按上面的格式替换掉，不需要可以整块删掉 -->
-    <div class="work slot reveal" data-type="slot"><span class="slot-plus">＋</span><span class="slot-text">备用展示位</span></div>
-    <div class="work slot reveal" data-type="slot"><span class="slot-plus">＋</span><span class="slot-text">备用展示位</span></div>
-    <div class="work slot reveal" data-type="slot"><span class="slot-plus">＋</span><span class="slot-text">备用展示位</span></div>
+    <div class="work slot reveal"><span class="slot-plus">＋</span><span class="slot-text">图片位 · 待上传</span></div>
+    <div class="work slot reveal"><span class="slot-plus">＋</span><span class="slot-text">图片位 · 待上传</span></div>
 
   </div>
 </section>
@@ -676,22 +657,10 @@
     if (el) el.textContent = document.querySelectorAll('.tile').length;
   })();
 
-  // ===== 展示台：筛选 + 大图 =====
+  // ===== 展示台：大图预览 =====
   (function () {
     const stage = document.getElementById('stage');
     if (!stage) return;
-    const filters = document.querySelectorAll('.filters .filter');
-
-    filters.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        filters.forEach((b) => b.classList.toggle('on', b === btn));
-        const f = btn.dataset.filter;
-        stage.querySelectorAll('.work').forEach((w) => {
-          const t = w.dataset.type || 'slot';
-          w.style.display = (f === 'all' || t === f) ? '' : 'none';
-        });
-      });
-    });
 
     const lb = document.getElementById('lightbox');
     const lbImg = lb.querySelector('img');
