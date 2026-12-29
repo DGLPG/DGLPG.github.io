@@ -97,12 +97,24 @@
   .btn-ghost{border:1px solid var(--line);background:#fff;color:var(--ink)}
   .btn-ghost:hover{transform:translateY(-2px);border-color:#d3cec2}
   .hero-wechat{
-    display:flex;align-items:baseline;gap:14px;
+    display:flex;align-items:center;gap:14px;
     font-family:"SimHei","黑体","Microsoft YaHei","PingFang SC",sans-serif;
     font-weight:700;color:var(--ink);
   }
   .hero-wechat .hw-label{font-size:19px;letter-spacing:.02em}
   .hero-wechat .hw-num{font-size:19px;letter-spacing:.06em}
+  .hero-wechat .hw-qr{
+    display:block;flex:0 0 auto;margin-left:16px;padding:4px;
+    background:#fff;border:1px solid var(--line);border-radius:12px;
+    transition:transform .2s,box-shadow .2s,border-color .2s;
+  }
+  .hero-wechat .hw-qr img{width:96px;height:96px;border-radius:8px;display:block}
+  .hero-wechat .hw-qr:hover{transform:translateY(-2px);border-color:#d3cec2;box-shadow:0 14px 26px -18px rgba(22,22,26,.5)}
+  @media (max-width:420px){
+    .hero-wechat{gap:10px;flex-wrap:wrap}
+    .hero-wechat .hw-qr{margin-left:0}
+    .hero-wechat .hw-qr img{width:84px;height:84px}
+  }
 
   .avatar{
     width:100%;max-width:280px;margin-left:auto;
@@ -319,7 +331,7 @@
       <h2>你好，我是     <em>LPG</em></h2>
       <p class="lead">网络工程师 / 办公室设备维修师。专注于企业网络架构，电话通信，打印复印服务。</p>
       <div class="actions">
-        <p class="hero-wechat"><span class="hw-label">微信</span><span class="hw-num">1377153666</span></p>
+        <p class="hero-wechat"><span class="hw-label">微信</span><span class="hw-num">1377153666</span><a class="hw-qr" href="img/wechat-card.jpg" target="_blank" rel="noopener" title="点开看大图，扫码添加"><img src="img/wechat-qr.jpg" alt="微信二维码"></a></p>
       </div>
     </div>
     <div class="avatar reveal"><img src="img/dog-cut.png" alt="头像"></div>
