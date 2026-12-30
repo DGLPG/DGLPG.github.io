@@ -311,39 +311,9 @@
   }
 
   /* ===== 精彩生活 ===== */
-  .life-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin-top:28px}
-  .life-card{
-    display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);
-    border-radius:16px;overflow:hidden;
-    transition:transform .18s,box-shadow .18s,border-color .18s;
-  }
-  .life-card:hover{transform:translateY(-4px);box-shadow:0 22px 40px -30px rgba(22,22,26,.55);border-color:#dbd5c8}
-  .life-media{
-    position:relative;aspect-ratio:16/9;background:#f4f1ea;
-    display:flex;align-items:center;justify-content:center;
-  }
-  .life-media .play{
-    width:46px;height:46px;border-radius:50%;background:var(--accent);color:#fff;
-    display:flex;align-items:center;justify-content:center;font-size:15px;
-    transition:transform .2s;
-  }
-  .life-card:hover .life-media .play{transform:scale(1.08)}
-  .life-body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:3px}
-  .life-body b{font-size:14.5px;font-weight:600}
-  .life-body em{font-style:normal;font-size:12px;color:#a8a29a}
-  .life-card.slot{border-style:dashed;background:transparent;cursor:default}
-  .life-card.slot:hover{transform:none;box-shadow:none;border-color:#d3cec2}
-  .life-card.slot .life-media{background:transparent}
-  .life-card.slot .play{background:#efeae1;color:#b3aca1}
   .life-note{
     margin:34px 0 0;font-size:15.5px;line-height:1.8;color:var(--ink-soft);
     letter-spacing:.02em;text-align:center;
-  }
-  @media (max-width:860px){
-    .life-list{grid-template-columns:repeat(2,1fr);gap:12px}
-  }
-  @media (max-width:560px){
-    .life-list{grid-template-columns:1fr}
   }
 
   /* ===== 动效 ===== */
@@ -561,17 +531,25 @@
     <span class="eyebrow">Life</span>
     <h2>精彩生活</h2>
   </div>
-  <div class="life-list">
-    <a class="life-card reveal" href="https://www.douyin.com/video/7697256944536538387" target="_blank" rel="noopener">
-      <div class="life-media"><span class="play">▶</span></div>
-      <div class="life-body"><b>百公里骑行</b><em>抖音视频 · 外部链接</em></div>
+  <div class="dl-list">
+    <a class="dl-card reveal" href="https://www.douyin.com/video/7697256944536538387" target="_blank" rel="noopener">
+      <span class="dl-icon">▶</span>
+      <span class="dl-main"><b>百公里骑行</b><em>抖音视频 · 外部链接</em></span>
+      <span class="dl-btn">观看</span>
     </a>
-    <a class="life-card reveal" href="https://www.douyin.com/video/7717149435414809882" target="_blank" rel="noopener">
-      <div class="life-media"><span class="play">▶</span></div>
-      <div class="life-body"><b>白水寨登山</b><em>抖音视频 · 外部链接</em></div>
+    <a class="dl-card reveal" href="https://www.douyin.com/video/7717149435414809882" target="_blank" rel="noopener">
+      <span class="dl-icon">▶</span>
+      <span class="dl-main"><b>白水寨登山</b><em>抖音视频 · 外部链接</em></span>
+      <span class="dl-btn">观看</span>
     </a>
-    <div class="life-card slot reveal"><div class="life-media"><span class="play">▶</span></div></div>
-    <div class="life-card slot reveal"><div class="life-media"><span class="play">▶</span></div></div>
+    <div class="dl-card slot reveal">
+      <span class="dl-icon">▶</span>
+      <span class="dl-main"><b>&nbsp;</b><em>&nbsp;</em></span>
+    </div>
+    <div class="dl-card slot reveal">
+      <span class="dl-icon">▶</span>
+      <span class="dl-main"><b>&nbsp;</b><em>&nbsp;</em></span>
+    </div>
   </div>
   <p class="life-note reveal">喜欢跑步，骑行，登山，是同频之人，欢迎聊聊</p>
 </section>
