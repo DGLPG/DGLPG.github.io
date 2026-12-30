@@ -141,14 +141,19 @@
     filter:drop-shadow(0 18px 26px rgba(22,22,26,.22));
   }
 
-  /* ===== 关于 ===== */
-  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start;margin-top:36px}
-  .about-text p{color:var(--ink-soft);margin-bottom:16px}
-  .about-text p strong{color:var(--ink);font-weight:600}
-  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:8px}
-  .stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px 18px;text-align:center}
-  .stat b{display:block;font-size:30px;line-height:1.2;letter-spacing:-.02em}
-  .stat span{font-size:13px;color:var(--ink-soft)}
+  /* ===== 工作技能 ===== */
+  .skills{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:36px}
+  .skill{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:24px 26px 22px;transition:transform .2s,box-shadow .2s,border-color .2s;
+  }
+  .skill:hover{transform:translateY(-3px);border-color:#d9d3c6;box-shadow:0 18px 32px -26px rgba(22,22,26,.55)}
+  .skill .sk-no{
+    display:inline-block;font-size:12px;font-weight:700;letter-spacing:.14em;
+    color:var(--accent);margin-bottom:10px;
+  }
+  .skill h4{font-size:16.5px;font-weight:600;letter-spacing:-.01em;margin-bottom:8px}
+  .skill p{color:var(--ink-soft);font-size:14.5px;line-height:1.75}
 
   /* ===== 展示台 ===== */
   .showcase-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:34px}
@@ -311,7 +316,7 @@
   @media (max-width:860px){
     .hero-grid{grid-template-columns:1fr;gap:40px}
     .avatar{margin:0;max-width:200px;order:-1;justify-content:flex-start}
-    .about-grid{grid-template-columns:1fr;gap:32px}
+    .skills{grid-template-columns:1fr;gap:14px}
     .nav-links{display:none}
     section{padding:72px 0}
     .contact{padding:48px 22px}
@@ -327,7 +332,7 @@
   <div class="nav-inner">
     <a href="#top" class="brand"><span class="dot"></span><span>LPG的个人网页</span></a>
     <div class="nav-links">
-      <a href="#about">关于</a>
+      <a href="#skills">技能</a>
       <a href="#showcase">展示台</a>
       <a href="#support">技术支持</a>
       <a href="#download">下载</a>
@@ -357,21 +362,42 @@
   </div>
 </header>
 
-<!-- ===== 关于 ===== -->
-<section id="about" class="wrap">
+<!-- ===== 工作技能 ===== -->
+<section id="skills" class="wrap">
   <div class="reveal">
-    <span class="eyebrow">About</span>
-    <h3>把复杂的事情  做得简单一点</h3>
+    <span class="eyebrow">Skills</span>
+    <h3>工作技能</h3>
   </div>
-  <div class="about-grid">
-    <div class="about-text reveal">
-      <p>我是 <strong>群茂办公用品</strong> 小店主，主要方向是 <strong>企业局域网构建，安防监控安装维护，影印机出租维修</strong>。喜欢真实 简单 高效的工作。</p>
-      <p>工作之外喜欢跑步,骑行,登山。如果是同频之人，欢迎聊聊。</p>
+  <div class="skills">
+    <div class="skill reveal">
+      <span class="sk-no">01</span>
+      <h4>网络通信与办公设备运维</h4>
+      <p>多年一线经验，能独立负责电话通信系统、监控安防、门禁系统以及各类办公设备的安装、调试与长期维护。</p>
     </div>
-    <div class="stats reveal">
-      <div class="stat"><b>5+</b><span>年经验</span></div>
-      <div class="stat"><b>30+</b><span>完成项目</span></div>
-      <div class="stat"><b>12</b><span>长期合作</span></div>
+    <div class="skill reveal">
+      <span class="sk-no">02</span>
+      <h4>华为 / 思科 交换机与路由</h4>
+      <p>精通交换机、路由器配置与日常运维，熟练运用 VLAN、VPN、ACL、DHCP、OSPF、NAT、STP 等技术搭建稳定网络。</p>
+    </div>
+    <div class="skill reveal">
+      <span class="sk-no">03</span>
+      <h4>计算机软硬件</h4>
+      <p>熟练掌握电脑系统安装、软件部署与硬件检修，故障定位快、修复彻底。</p>
+    </div>
+    <div class="skill reveal">
+      <span class="sk-no">04</span>
+      <h4>理光 / 惠普 打印复印一体机</h4>
+      <p>熟悉理光、惠普多功能一体机的维修与保养，保障打印、复印、扫描日常高效运转。</p>
+    </div>
+    <div class="skill reveal">
+      <span class="sk-no">05</span>
+      <h4>松下 / 国威 电话交换系统</h4>
+      <p>具备松下、国威电话交换机故障诊断与处理能力，从线路到分机一次调通。</p>
+    </div>
+    <div class="skill reveal">
+      <span class="sk-no">06</span>
+      <h4>监控安防系统</h4>
+      <p>熟练完成监控摄像、存储与显示系统的安装与故障排查，保障监控长期稳定运行。</p>
     </div>
   </div>
 </section>
