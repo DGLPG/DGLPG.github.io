@@ -94,9 +94,11 @@
     color:#b1442a;font-size:13.5px;letter-spacing:.06em;font-weight:600;
   }
   .hero .lead{margin:16px 0 0}
-  .hero-slogan{
-    margin:20px 0 32px;padding-left:14px;border-left:3px solid var(--accent);
-    font-size:clamp(15px,1.7vw,18px);color:var(--ink);letter-spacing:.06em;
+  .hero-contact{display:flex;align-items:center;gap:20px;margin-top:32px}
+  .hc-text{display:flex;flex-direction:column;gap:4px}
+  .hc-title{
+    font-size:13px;letter-spacing:.18em;color:#b1442a;font-weight:600;
+    font-family:"SimHei","黑体","Microsoft YaHei",sans-serif;
   }
   .actions{display:flex;flex-wrap:wrap;gap:14px}
   .btn{
@@ -115,17 +117,17 @@
   }
   .hero-wechat .hw-label{font-size:19px;letter-spacing:.02em}
   .hero-wechat .hw-num{font-size:19px;letter-spacing:.06em}
-  .hero-wechat .hw-qr{
-    display:block;flex:0 0 auto;margin-left:16px;padding:4px;
+  .hero-contact .hw-qr{
+    display:block;flex:0 0 auto;padding:4px;
     background:#fff;border:1px solid var(--line);border-radius:12px;
     transition:transform .2s,box-shadow .2s,border-color .2s;
   }
-  .hero-wechat .hw-qr img{width:96px;height:96px;border-radius:8px;display:block}
-  .hero-wechat .hw-qr:hover{transform:translateY(-2px);border-color:#d3cec2;box-shadow:0 14px 26px -18px rgba(22,22,26,.5)}
+  .hero-contact .hw-qr img{width:96px;height:96px;border-radius:8px;display:block}
+  .hero-contact .hw-qr:hover{transform:translateY(-2px);border-color:#d3cec2;box-shadow:0 14px 26px -18px rgba(22,22,26,.5)}
   @media (max-width:420px){
     .hero-wechat{gap:10px;flex-wrap:wrap}
-    .hero-wechat .hw-qr{margin-left:0}
-    .hero-wechat .hw-qr img{width:84px;height:84px}
+    .hero-contact{gap:14px}
+    .hero-contact .hw-qr img{width:84px;height:84px}
   }
 
   .avatar{
@@ -343,9 +345,12 @@
       <p class="hero-hello">Hello，我是 <em>LPG</em></p>
       <p class="hero-shop">群茂办公设备小店主</p>
       <p class="lead">一名网络工程师 / 办公室设备维修师。专注于企业网络架构，监控安防，电话通信，打印复印服务。</p>
-      <p class="hero-slogan">把复杂的事情　做得简单一点</p>
-      <div class="actions">
-        <p class="hero-wechat"><span class="hw-label">微信</span><span class="hw-num">1377153666</span><a class="hw-qr" href="img/wechat-card.jpg" target="_blank" rel="noopener" title="点开看大图，扫码添加"><img src="img/wechat-qr.jpg" alt="微信二维码"></a></p>
+      <div class="hero-contact">
+        <div class="hc-text">
+          <p class="hc-title">联系我</p>
+          <p class="hero-wechat"><span class="hw-label">微信</span><span class="hw-num">1377153666</span></p>
+        </div>
+        <a class="hw-qr" href="img/wechat-card.jpg" target="_blank" rel="noopener" title="点开看大图，扫码添加"><img src="img/wechat-qr.jpg" alt="微信二维码"></a>
       </div>
     </div>
     <div class="avatar reveal"><img src="img/dog-cut.png" alt="头像"></div>
