@@ -74,11 +74,6 @@
 
   /* ===== Hero ===== */
   .hero{padding:88px 0 96px;position:relative;overflow:hidden}
-  .hero::before{
-    content:"";position:absolute;top:-180px;right:-140px;width:520px;height:520px;
-    background:radial-gradient(circle at 30% 30%,#ffd9c9,rgba(255,217,201,0) 70%);
-    border-radius:50%;pointer-events:none;
-  }
   .hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:56px;align-items:start;position:relative}
   .hero h1{
     font-size:clamp(36px,6.2vw,68px);line-height:1.1;letter-spacing:-.025em;font-weight:800;
@@ -132,7 +127,7 @@
 
   .hero-media{
     display:flex;flex-direction:column;gap:16px;align-items:stretch;
-    width:100%;max-width:320px;margin-left:auto;margin-top:-16px;
+    width:100%;max-width:380px;margin-left:auto;margin-top:-16px;
   }
   .hero-photo{
     border-radius:18px;overflow:hidden;border:1px solid var(--line);
@@ -140,11 +135,12 @@
   }
   .hero-photo img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 28%;display:block}
   .hero-cert{
-    display:block;padding:7px;background:#fff;border:1px solid var(--line);border-radius:14px;
-    box-shadow:0 18px 34px -28px rgba(22,22,26,.45);
+    display:block;flex:0 0 auto;width:184px;padding:6px;background:#fff;
+    border:1px solid var(--line);border-radius:12px;
+    box-shadow:0 16px 30px -26px rgba(22,22,26,.45);
     transition:transform .2s,box-shadow .2s,border-color .2s;
   }
-  .hero-cert img{width:100%;border-radius:9px;display:block}
+  .hero-cert img{width:100%;border-radius:8px;display:block}
   .hero-cert:hover{transform:translateY(-2px);border-color:#d3cec2;box-shadow:0 22px 40px -30px rgba(22,22,26,.5)}
 
   /* ===== 工作技能 ===== */
@@ -353,9 +349,10 @@
   /* ===== 响应式 ===== */
   @media (max-width:860px){
     .hero-grid{grid-template-columns:1fr;gap:40px}
-    .hero-media{max-width:none;margin:0;flex-direction:row;gap:12px;align-items:flex-start}
-    .hero-photo{flex:1 1 auto;max-width:210px}
-    .hero-cert{flex:1 1 auto;max-width:240px;align-self:center}
+    .hero-media{max-width:none;margin:0}
+    .hero-photo{max-width:300px}
+    .hero-contact{gap:16px}
+    .hero-cert{width:150px}
     .skills{grid-template-columns:1fr;gap:14px}
     .nav-links{display:none}
     section{padding:72px 0}
@@ -397,13 +394,13 @@
           <p class="hero-wechat"><span class="hw-label">微信</span><span class="hw-num">1377153666</span></p>
         </div>
         <a class="hw-qr" href="img/wechat-card.jpg" target="_blank" rel="noopener" title="点开看大图，扫码添加"><img src="img/wechat-qr.jpg" alt="微信二维码"></a>
+        <a class="hero-cert" href="img/lpg-cert.jpg" target="_blank" rel="noopener" title="计算机技术与软件专业技术资格（网络工程师 中级）">
+          <img src="img/lpg-cert.jpg" alt="网络工程师 中级 证书">
+        </a>
       </div>
     </div>
     <div class="hero-media reveal">
       <div class="hero-photo"><img src="img/lpg-portrait.jpg" alt="LPG"></div>
-      <a class="hero-cert" href="img/lpg-cert.jpg" target="_blank" rel="noopener" title="计算机技术与软件专业技术资格（网络工程师 中级）">
-        <img src="img/lpg-cert.jpg" alt="网络工程师 中级 证书">
-      </a>
     </div>
   </div>
 </header>
