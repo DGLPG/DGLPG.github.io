@@ -130,16 +130,22 @@
     .hero-contact .hw-qr img{width:84px;height:84px}
   }
 
-  .avatar{
-    width:100%;max-width:280px;margin-left:auto;
-    display:flex;align-items:flex-start;justify-content:flex-end;
-    position:relative;align-self:start;margin-top:-52px;
+  .hero-media{
+    display:flex;flex-direction:column;gap:16px;align-items:stretch;
+    width:100%;max-width:360px;margin-left:auto;margin-top:-16px;
   }
-  .avatar img{
-    width:100%;height:auto;object-fit:contain;padding:0;border-radius:0;
-    background:transparent;
-    filter:drop-shadow(0 18px 26px rgba(22,22,26,.22));
+  .hero-photo{
+    border-radius:18px;overflow:hidden;border:1px solid var(--line);
+    box-shadow:0 26px 50px -34px rgba(22,22,26,.5);background:#f1eee7;
   }
+  .hero-photo img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 28%;display:block}
+  .hero-cert{
+    display:block;padding:7px;background:#fff;border:1px solid var(--line);border-radius:14px;
+    box-shadow:0 18px 34px -28px rgba(22,22,26,.45);
+    transition:transform .2s,box-shadow .2s,border-color .2s;
+  }
+  .hero-cert img{width:100%;border-radius:9px;display:block}
+  .hero-cert:hover{transform:translateY(-2px);border-color:#d3cec2;box-shadow:0 22px 40px -30px rgba(22,22,26,.5)}
 
   /* ===== 工作技能 ===== */
   .skills{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:36px}
@@ -347,7 +353,9 @@
   /* ===== 响应式 ===== */
   @media (max-width:860px){
     .hero-grid{grid-template-columns:1fr;gap:40px}
-    .avatar{margin:0;max-width:200px;order:-1;justify-content:flex-start}
+    .hero-media{max-width:none;margin:0;flex-direction:row;gap:12px;align-items:flex-start}
+    .hero-photo{flex:1 1 auto;max-width:210px}
+    .hero-cert{flex:1 1 auto;max-width:240px;align-self:center}
     .skills{grid-template-columns:1fr;gap:14px}
     .nav-links{display:none}
     section{padding:72px 0}
@@ -391,7 +399,12 @@
         <a class="hw-qr" href="img/wechat-card.jpg" target="_blank" rel="noopener" title="点开看大图，扫码添加"><img src="img/wechat-qr.jpg" alt="微信二维码"></a>
       </div>
     </div>
-    <div class="avatar reveal"><img src="img/dog-cut.png" alt="头像"></div>
+    <div class="hero-media reveal">
+      <div class="hero-photo"><img src="img/lpg-portrait.jpg" alt="LPG"></div>
+      <a class="hero-cert" href="img/lpg-cert.jpg" target="_blank" rel="noopener" title="计算机技术与软件专业技术资格（网络工程师 中级）">
+        <img src="img/lpg-cert.jpg" alt="网络工程师 中级 证书">
+      </a>
+    </div>
   </div>
 </header>
 
